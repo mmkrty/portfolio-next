@@ -1,10 +1,10 @@
 import React from "react";
+import Head from "next/head";
 import groq from "groq";
 import Link from "next/link";
 import { client } from "../../lib/sanity.client";
 import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "../../components/RichTextComponents";
-import urlFor from "../../lib/urlFor";
 
 const query = groq`
   *[_type=='post' && defined(slug.current)] {
@@ -16,51 +16,40 @@ const query = groq`
 
 export async function getStaticPaths() {
   const posts = await client.fetch(query);
-
-  // const paths = posts.map((post) => ({
-  //   params: { slug: post.slug.current },
-  // }));
-  // console.log(paths);
-
   const slugs = posts.map((post) => post.slug.current);
-  console.log(slugs);
 
-  // return { paths, fallback: false };
   return {
     paths: slugs.map((slug) => `/blogs/${slug}`),
-    fallback: false,
+    fallback: "blocking",
   };
 }
 
-// export const getStaticProps = async ({ params: { slug } }) => {
-//   const posts = await client.fetch(query, { slug });
-//   const post = posts[0];
-//   return { props: { post } };
-// };
-
 export const getStaticProps = async ({ params }) => {
-  console.log(params);
-  // The slug is available in the params object
   const slug = params.slug;
 
-  // Fetch the post from Sanity based on the slug
   const post = await client.fetch(
     `*[_type == "post" && slug.current == $slug][0]`,
     { slug }
   );
-  console.log("this is post", post);
 
-  // Return the post data
+  if (!post) {
+    return { notFound: true };
+  }
+
   return {
     props: {
       post,
     },
+    revalidate: 60,
   };
 };
 
 export function BlogPost({ post }) {
   return (
     <article className="min-h-screen max-w-3xl mt-36 mx-auto flex justify-center items-start">
+      <Head>
+        <title>{post?.title ? `${post.title} | Hao Chen` : "Blog | Hao Chen"}</title>
+      </Head>
       <div className="w-full mx-4">
         <h1 className="text-5xl font-bold mb-6">{post.title}</h1>
         <PortableText value={post.body} components={RichTextComponents} />

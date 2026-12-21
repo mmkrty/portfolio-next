@@ -4,11 +4,10 @@ import urlFor from "../../lib/urlFor";
 import Link from "next/link";
 
 function BlogsList({ posts }) {
-  console.log(posts);
   return (
     <div className="max-w-5xl mx-auto">
       <div className=" gap-10 pb-24 flex flex-col  mx-6 xs:mx-14">
-        {posts.map((post, idx) => (
+        {posts?.map((post, idx) => (
           <div key={idx} className="flex flex-col md:w-3/4">
             <Link href="/blogs/[slug]" as={`/blogs/${post.slug.current}`}>
               <h2 className="text-4xl font-semibold hover:text-primary_yellow transition-all ease-in-out duration-300">
@@ -26,7 +25,7 @@ function BlogsList({ posts }) {
             <p className="my-2 text-justify">{post.description}</p>
 
             <div className="flex gap-2 mt-2">
-              {post.categories.map((category, idx) => {
+              {post.categories?.map((category, idx) => {
                 return (
                   <div
                     key={idx}

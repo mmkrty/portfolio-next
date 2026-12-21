@@ -1,37 +1,27 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import SectionHeading from "../sectionHeading/sectionHeading";
 
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
 import {
   fadeInRightVariant,
   fadeInLeftVariant,
-} from "../../framer_varients/varients";
+} from "../../framer_variants/variants";
 
-function About({abouttext}) {
-  const control = useAnimation();
-  const [ref, inView] = useInView();
-
-  useEffect(() => {
-    if (inView) {
-      control.start("visible");
-    } else {
-      control.start("hidden");
-    }
-  }, [control, inView]);
-
+function About({ abouttext }) {
   return (
     <section
       id="about"
       className="min-h-screen max-w-5xl my-0 mx-auto flex justify-center items-center"
     >
-      <div className="flex flex-col justify-center items-center gap-4 mx-6 xs:mx-14 md:flex-row-reverse md:gap-8">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        className="flex flex-col justify-center items-center gap-4 mx-6 xs:mx-14 md:flex-row-reverse md:gap-8"
+      >
         <motion.div
-          ref={ref}
           variants={fadeInRightVariant}
-          initial="hidden"
-          animate={control}
           className="relative w-60 h-60 rounded-full overflow-hidden border-4 border-primary_yellow md:w-auto md:h-full md:rounded-md"
         >
           <img
@@ -40,17 +30,9 @@ function About({abouttext}) {
             alt="haochen"
           />
         </motion.div>
-        <motion.div
-          ref={ref}
-          variants={fadeInLeftVariant}
-          initial="hidden"
-          animate={control}
-          
-        >
+        <motion.div variants={fadeInLeftVariant}>
           <SectionHeading title="About me" />
-          <p className="text-lg mb-2">
-            {abouttext}
-          </p>
+          <p className="text-lg mb-2">{abouttext}</p>
           <Link
             href="/blogs/this-is-my-first-blog-post"
             className="font-fira text-lg mt-2 hover:text-primary_yellow"
@@ -74,7 +56,7 @@ function About({abouttext}) {
             </svg>
           </Link>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

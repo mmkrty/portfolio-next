@@ -8,13 +8,13 @@ function BlogHeader() {
           My Blog
         </h1>
         <p>
-          Hey there! My name is Hao Chen, and I'm a historian and self-taught
+          Hey there! My name is Hao Chen, and I&apos;m a historian and self-taught
           web developer. Before entering the tech world, I spent my days buried
           in books and academic papers, earning my BA and MA in history. But
-          these days, you'll find me more often buried in lines of code instead.
+          these days, you&apos;ll find me more often buried in lines of code instead.
         </p>
         <p>
-          Don't worry, though, I haven't completely left my history roots
+          Don&apos;t worry, though, I haven&apos;t completely left my history roots
           behind. I still love diving into a topic of interest, reading about
           it, and telling its stories. And now, as a web developer, I get to
           combine my love of history with my love of building things on the
@@ -23,7 +23,7 @@ function BlogHeader() {
         <p>
           So what can you expect from my blog? A mix of interesting historical
           stories, thoughts on the latest web technologies, and updates on my
-          journey as both a historian and developer. It's going to be a fun
+          journey as both a historian and developer. It&apos;s going to be a fun
           ride, so join me!
         </p>
       </div>

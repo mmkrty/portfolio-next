@@ -9,10 +9,9 @@ export default function Navbar() {
         <div className="justify-between py-2 px-4 mx-auto lg:max-w-7xl md:items-center md:flex md:px-8 hover:py-3 transition-all ease-in-out duration-200 filter-blur">
           <div>
             <div className="flex items-center justify-between md:block">
-              <a href="/#">
-                {/* <h2 className="text-2xl text-white font-bold">HaoChen</h2> */}
+              <Link href="/#" onClick={() => setNavbar(false)}>
                 <img src="/7.svg" alt="logo" width="48px" />
-              </a>
+              </Link>
               <div className="md:hidden ">
                 <button
                   className="p-2 text-gray-700 rounded-md outline-none focus:border-gray-400 focus:border"
@@ -59,19 +58,29 @@ export default function Navbar() {
             >
               <ul className="items-center justify-center space-y-8 md:flex md:space-x-6 md:space-y-0 ">
                 <li className="text-white hover:text-primary_yellow transition-all ease-in-out duration-300">
-                  <Link href="/#about">About</Link>
+                  <Link href="/#about" onClick={() => setNavbar(false)}>
+                    About
+                  </Link>
                 </li>
                 <li className="text-white hover:text-primary_yellow transition-all ease-in-out duration-300">
-                  <Link href="/#skills">Skills</Link>
+                  <Link href="/#skills" onClick={() => setNavbar(false)}>
+                    Skills
+                  </Link>
                 </li>
                 <li className="text-white hover:text-primary_yellow transition-all ease-in-out duration-300">
-                  <Link href="/#projects">Projects</Link>
+                  <Link href="/#projects" onClick={() => setNavbar(false)}>
+                    Projects
+                  </Link>
                 </li>
                 <li className="text-white hover:text-primary_yellow transition-all ease-in-out duration-300">
-                  <Link href="/#contact">Contact</Link>
+                  <Link href="/#contact" onClick={() => setNavbar(false)}>
+                    Contact
+                  </Link>
                 </li>
                 <li className="text-white hover:text-primary_yellow transition-all ease-in-out duration-300">
-                  <Link href="/blogs">Blog</Link>
+                  <Link href="/blogs" onClick={() => setNavbar(false)}>
+                    Blog
+                  </Link>
                 </li>
               </ul>
             </div>
