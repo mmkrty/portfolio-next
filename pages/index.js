@@ -30,11 +30,12 @@ export const getStaticProps = async ({ preview = false }) => {
   const projects = await client.fetch(projectQuery);
   const ownerInfo = await client.fetch(ownerQuery);
 
-  return { props: { projects, ownerInfo } };
+  return { props: { projects, ownerInfo }, revalidate: 60 };
 };
 
 export default function Home({ projects, ownerInfo }) {
-  const { firstname, lastname, headerline, abouttext, contacttext, email } = ownerInfo;
+  const { firstname, lastname, headerline, abouttext, contacttext, email } =
+    ownerInfo || {};
 
   return (
     <main>

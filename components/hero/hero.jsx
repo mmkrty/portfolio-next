@@ -1,28 +1,16 @@
 import LinkButton from "../linkButton/linkButton";
-import React, { useEffect } from "react";
+import React from "react";
 
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { fadeInBottomVariant } from "../../framer_varients/varients";
+import { motion } from "framer-motion";
+import { fadeInBottomVariant } from "../../framer_variants/variants";
 
 function Hero({ firstname, lastname, headerline }) {
-  const control = useAnimation();
-  const [ref, inView] = useInView();
-
-  useEffect(() => {
-    if (inView) {
-      control.start("visible");
-    } else {
-      control.start("hidden");
-    }
-  }, [control, inView]);
-
   return (
     <motion.section
-      ref={ref}
       variants={fadeInBottomVariant}
       initial="hidden"
-      animate={control}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
       id="#"
       className="min-h-screen max-w-5xl my-0 mx-auto flex justify-center items-center"
     >
