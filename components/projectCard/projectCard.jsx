@@ -27,32 +27,36 @@ function ProjectCard({ project, index }) {
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-2xl font-semibold">{project.name}</h3>
           <div className="flex gap-2">
-            <a
-              href={project.link}
-              className="inline-block"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/icons/external_link_icon.svg"
-                alt="link"
-                className="filter-grey"
-                width="32px"
-              />
-            </a>
-            <a
-              href={project.github}
-              className="inline-block"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/icons/github_icon.svg"
-                alt="github"
-                className="filter-grey"
-                width="32px"
-              />
-            </a>
+            {project.link && (
+              <a
+                href={project.link}
+                className="inline-block"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/icons/external_link_icon.svg"
+                  alt="link"
+                  className="filter-grey"
+                  width="32px"
+                />
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                className="inline-block"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/icons/github_icon.svg"
+                  alt="github"
+                  className="filter-grey"
+                  width="32px"
+                />
+              </a>
+            )}
           </div>
         </div>
 

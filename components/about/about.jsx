@@ -12,7 +12,7 @@ function About({ abouttext }) {
   return (
     <section
       id="about"
-      className="min-h-screen max-w-5xl my-0 mx-auto flex justify-center items-center"
+      className="min-h-screen max-w-5xl my-0 mx-auto flex justify-center items-center overflow-x-hidden"
     >
       <motion.div
         initial="hidden"

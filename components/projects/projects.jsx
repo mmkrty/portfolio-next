@@ -4,7 +4,6 @@ import ProjectCard from "../projectCard/projectCard";
 import LinkButton from "../linkButton/linkButton";
 
 function Projects({ projects }) {
-  // console.log(projects);
   return (
     <section
       id="projects"
@@ -15,7 +14,7 @@ function Projects({ projects }) {
           <SectionHeading title="Projects" />
 
           <div className="flex flex-col gap-12 my-12">
-            {projects.map((project, idx) => (
+            {projects?.map((project, idx) => (
               <ProjectCard key={project._id} project={project} index={idx} />
             ))}
           </div>
