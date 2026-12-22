@@ -14,7 +14,10 @@ function Contact({ contacttext, email }) {
         <p className="max-w-xl text-justify mb-10">
           {contacttext}
         </p>
-        <LinkButton href={email} content="Let's Chat" />
+        <LinkButton
+          href={email ? `mailto:${email}` : "#"}
+          content="Let's Chat"
+        />
       </div>
     </section>
   );
