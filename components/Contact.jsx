@@ -1,6 +1,5 @@
-import React from "react";
-import SectionHeading from "../sectionHeading/sectionHeading";
-import LinkButton from "../linkButton/linkButton";
+import SectionHeading from "./SectionHeading";
+import LinkButton from "./LinkButton";
 
 function Contact({ contacttext, email }) {
   return (
@@ -11,11 +10,11 @@ function Contact({ contacttext, email }) {
       <div className="flex flex-col justify-center items-center mx-6 xs:mx-14">
         <SectionHeading title="Contact" />
 
-        <p className="max-w-xl text-justify mb-10">
-          {contacttext}
-        </p>
+        {contacttext && (
+          <p className="max-w-xl text-justify mb-10">{contacttext}</p>
+        )}
         <LinkButton
-          href={email ? `mailto:${email}` : "#"}
+          href={email ? `mailto:${email}` : "#contact"}
           content="Let's Chat"
         />
       </div>

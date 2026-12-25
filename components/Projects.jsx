@@ -1,7 +1,7 @@
-import React from "react";
-import SectionHeading from "../sectionHeading/sectionHeading";
-import ProjectCard from "../projectCard/projectCard";
-import LinkButton from "../linkButton/linkButton";
+import { siteConfig } from "../config/site";
+import SectionHeading from "./SectionHeading";
+import ProjectCard from "./ProjectCard";
+import LinkButton from "./LinkButton";
 
 function Projects({ projects }) {
   return (
@@ -21,7 +21,7 @@ function Projects({ projects }) {
 
           <div className="flex justify-center items-center">
             <LinkButton
-              href="https://github.com/mmkrty"
+              href={siteConfig.githubUrl}
               content="Check out my Github for more"
             />
           </div>

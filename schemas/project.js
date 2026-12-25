@@ -9,21 +9,23 @@ export default defineType({
       name: "name",
       title: "Name",
       type: "string",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "description",
       title: "Description",
       type: "blockContent",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "link",
       title: "Link",
-      type: "string",
+      type: "url",
     }),
     defineField({
       name: "github",
       title: "Github Link",
-      type: "string",
+      type: "url",
     }),
     defineField({
       name: "image",
@@ -32,6 +34,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "technologies",

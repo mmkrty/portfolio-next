@@ -9,16 +9,19 @@ export default defineType({
       name: "firstname",
       title: "First Name",
       type: "string",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "lastname",
       title: "Last Name",
       type: "string",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "headerline",
       title: "Header Line",
       type: "string",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "abouttext",
@@ -34,14 +37,15 @@ export default defineType({
       name: "email",
       title: "Email",
       type: "string",
+      validation: (Rule) => Rule.email(),
     }),
     defineField({
-        name: "mainImage",
-        title: "Main image",
-        type: "image",
-        options: {
-          hotspot: true,
-        },
-      }),
+      name: "mainImage",
+      title: "Main image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+    }),
   ],
 });
