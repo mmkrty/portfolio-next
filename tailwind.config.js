@@ -14,8 +14,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        fira: ['"Fira Code"', "monospace"],
-        heebo: ['"Heebo"', "sans-serif"],
+        fira: ["var(--font-fira)", ...defaultTheme.fontFamily.mono],
+        heebo: ["var(--font-heebo)", ...defaultTheme.fontFamily.sans],
       },
       colors: {
         primary_yellow: "#F4AB3B", //DD5353,FF6464,B73E3E

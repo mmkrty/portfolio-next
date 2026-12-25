@@ -1,58 +1,48 @@
-import React from "react";
-
-import Hero from "../components/hero/hero";
-import About from "../components/about/about";
-import { groq } from "next-sanity";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Skills from "../components/Skills";
+import Projects from "../components/Projects";
+import Contact from "../components/Contact";
 import { client } from "../lib/sanity.client";
-import Skills from "../components/skills/skills";
-import Projects from "../components/projects/projects";
-import Contact from "../components/contact/contact";
+import { featuredProjectsQuery, ownerInfoQuery } from "../lib/queries";
 
-const projectQuery = groq`
-  *[_type=='project' && featured == true] {
-    ...,  
-    technologies[]->
-  } | order(order asc)
-`;
+export const getStaticProps = async () => {
+  const [projects, ownerInfo] = await Promise.all([
+    client.fetch(featuredProjectsQuery),
+    client.fetch(ownerInfoQuery),
+  ]);
 
-const ownerQuery = groq`
-  *[_type == 'ownerInfo'] {
+  return {
+    props: {
+      projects: projects || [],
+      ownerInfo: ownerInfo || null,
+    },
+    revalidate: 60,
+  };
+};
+
+export default function Home({ projects, ownerInfo }) {
+  const {
     firstname,
     lastname,
     headerline,
     abouttext,
     contacttext,
-    email
-  }[0]
-`;
-
-export const getStaticProps = async ({ preview = false }) => {
-  const projects = await client.fetch(projectQuery);
-  const ownerInfo = await client.fetch(ownerQuery);
-
-  return { props: { projects, ownerInfo }, revalidate: 60 };
-};
-
-export default function Home({ projects, ownerInfo }) {
-  const { firstname, lastname, headerline, abouttext, contacttext, email } =
-    ownerInfo || {};
+    email,
+    mainImage,
+  } = ownerInfo || {};
 
   return (
     <main>
-      <Hero 
+      <Hero
         firstname={firstname}
         lastname={lastname}
         headerline={headerline}
       />
-      <About
-        abouttext={abouttext}
-       />
+      <About abouttext={abouttext} mainImage={mainImage} />
       <Skills />
       <Projects projects={projects} />
-      <Contact
-        contacttext={contacttext}
-        email={email}
-       />
+      <Contact contacttext={contacttext} email={email} />
     </main>
   );
 }

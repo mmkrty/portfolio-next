@@ -1,9 +1,7 @@
-import React from "react";
-
-function SectionHeading(props) {
+function SectionHeading({ title }) {
   return (
     <h2 className="text-3xl font-semibold mb-8 underline decoration-solid decoration-primary_yellow decoration-8 underline-offset-8">
-      {props.title}
+      {title}
     </h2>
   );
 }

@@ -9,14 +9,13 @@ export default defineType({
       name: "title",
       title: "Title",
       type: "string",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "description",
       title: "Description",
       type: "string",
-      options: {
-        maxLength: 50,
-      },
+      validation: (Rule) => Rule.max(160),
     }),
     defineField({
       name: "slug",
@@ -26,6 +25,7 @@ export default defineType({
         source: "title",
         maxLength: 96,
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "author",
@@ -56,6 +56,7 @@ export default defineType({
       name: "body",
       title: "Body",
       type: "blockContent",
+      validation: (Rule) => Rule.required(),
     }),
   ],
 

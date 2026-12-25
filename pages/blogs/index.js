@@ -1,33 +1,30 @@
-import React from "react";
 import Head from "next/head";
-import { groq } from "next-sanity";
 import { client } from "../../lib/sanity.client";
-import BlogsList from "../../components/blogList/BlogsList";
-import BlogHeader from "../../components/blogHeader/blogHeader";
+import { postsListQuery } from "../../lib/queries";
+import { siteConfig } from "../../config/site";
+import BlogsList from "../../components/BlogsList";
+import BlogHeader from "../../components/BlogHeader";
 
-const postQuery = groq`
-  *[_type=='post'] {
-    ...,
-    author->,
-    categories[]->
-  } | order(_createdAt desc)
-`;
+export const getStaticProps = async () => {
+  const posts = await client.fetch(postsListQuery);
 
-export const getStaticProps = async ({ preview = false }) => {
-  const posts = await client.fetch(postQuery);
-
-  return { props: { posts }, revalidate: 60 };
+  return {
+    props: {
+      posts: posts || [],
+    },
+    revalidate: 60,
+  };
 };
 
 function Blogs({ posts }) {
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       <Head>
-        <title>Blog | Hao Chen</title>
+        <title>{`Blog | ${siteConfig.name}`}</title>
       </Head>
       <BlogHeader />
       <BlogsList posts={posts} />
-    </div>
+    </main>
   );
 }
 

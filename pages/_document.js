@@ -5,17 +5,6 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <link rel="icon" href="/7.svg" />
-        <meta name="description" content="Hao Chen's Portfolio" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="true"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Heebo:wght@300;400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
       </Head>
       <body className="bg-primary_black text-primary_grey">
         <Main />
