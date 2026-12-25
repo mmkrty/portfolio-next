@@ -32,7 +32,7 @@ function Skills() {
                   >
                     <Image
                       src={skill.icon}
-                      alt={skill.name}
+                      alt=""
                       className="filter-grey"
                       width={skill.width}
                       height={skill.height}

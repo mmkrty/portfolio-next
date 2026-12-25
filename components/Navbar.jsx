@@ -1,10 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "../config/site";
 
 export default function Navbar() {
   const [navbar, setNavbar] = useState(false);
+
+  useEffect(() => {
+    if (!navbar) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setNavbar(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [navbar]);
 
   return (
     <header>
@@ -28,6 +39,7 @@ export default function Navbar() {
                   type="button"
                   aria-label={navbar ? "Close navigation menu" : "Open navigation menu"}
                   aria-expanded={navbar}
+                  aria-controls="primary-navigation"
                   className="p-2 text-white rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary_yellow"
                   onClick={() => setNavbar(!navbar)}
                 >
@@ -68,6 +80,7 @@ export default function Navbar() {
           </div>
           <div>
             <div
+              id="primary-navigation"
               className={`flex-1 justify-self-center pb-3 mt-8 md:block md:pb-0 md:mt-0 ${
                 navbar ? "block" : "hidden"
               }`}

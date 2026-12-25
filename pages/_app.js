@@ -10,13 +10,11 @@ import SocialMediaLinks from "../components/SocialMediaLinks";
 
 const firaCode = Fira_Code({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-fira",
 });
 
 const heebo = Heebo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-heebo",
 });
 
@@ -29,6 +27,11 @@ export default function App({ Component, pageProps }) {
       <div className={`${firaCode.variable} ${heebo.variable} font-heebo`}>
         <Head>
           <title>{siteConfig.name}</title>
+          <meta
+            name="description"
+            key="description"
+            content={siteConfig.description}
+          />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
         {!isStudio && <Navbar />}

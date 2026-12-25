@@ -8,6 +8,7 @@ import urlFor from "../lib/urlFor";
 function ProjectCard({ project, index }) {
   const imageUrl = urlFor(project?.image)?.width(900).auto("format").url();
   const technologies = (project?.technologies || []).filter(Boolean);
+  const projectName = project?.name || "project";
 
   return (
     <motion.article
@@ -15,21 +16,21 @@ function ProjectCard({ project, index }) {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="gap-4 grid grid-cols-1 md:grid-cols-2"
+      className={`gap-4 grid grid-cols-1 ${imageUrl ? "md:grid-cols-2" : ""}`.trim()}
     >
-      <div className="relative min-h-[14rem] rounded-sm overflow-hidden md:self-stretch border-2 border-primary_yellow">
-        {imageUrl && (
+      {imageUrl && (
+        <div className="relative aspect-video md:aspect-auto md:min-h-[14rem] rounded-sm overflow-hidden md:self-stretch border-2 border-primary_yellow">
           <Image
-            className="object-contain md:object-cover"
+            className="object-cover"
             src={imageUrl}
-            alt={project.name || "Project preview"}
+            alt={project?.name || "Project preview"}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
           />
-        )}
-      </div>
+        </div>
+      )}
 
-      <div className={index % 2 !== 0 ? "md:order-first" : ""}>
+      <div className={imageUrl && index % 2 !== 0 ? "md:order-first" : ""}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-2xl font-semibold">{project.name}</h3>
           <div className="flex gap-2">
@@ -39,7 +40,7 @@ function ProjectCard({ project, index }) {
                 className="inline-block"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open ${project.name} live demo`}
+                aria-label={`Open ${projectName} live demo`}
               >
                 <Image
                   src="/icons/external_link_icon.svg"
@@ -56,7 +57,7 @@ function ProjectCard({ project, index }) {
                 className="inline-block"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.name} source code on GitHub`}
+                aria-label={`View ${projectName} source code on GitHub`}
               >
                 <Image
                   src="/icons/github_icon.svg"

@@ -8,7 +8,8 @@ function Footer() {
         <div className="flex justify-center items-center flex-col gap-6">
           <SocialLinks className="flex gap-4 lg:hidden" />
           <p>
-            Built by {siteConfig.author} {new Date().getFullYear()}.
+            Built by {siteConfig.author}{" "}
+            <span suppressHydrationWarning>{new Date().getUTCFullYear()}</span>.
           </p>
         </div>
       </div>

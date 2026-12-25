@@ -11,7 +11,8 @@ import ArrowLink from "./ArrowLink";
 
 function About({ abouttext, mainImage }) {
   const portraitUrl =
-    urlFor(mainImage)?.width(900).auto("format").url() || "/thumb.png";
+    urlFor(mainImage)?.width(900).height(1200).fit("crop").auto("format").url() ||
+    "/thumb.png";
   const isFallback = portraitUrl === "/thumb.png";
 
   return (

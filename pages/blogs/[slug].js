@@ -38,7 +38,8 @@ export const getStaticProps = async ({ params }) => {
 };
 
 export function BlogPost({ post }) {
-  const publishedDate = formatDate(post.publishedAt || post._createdAt);
+  const rawDate = post.publishedAt || post._createdAt;
+  const publishedDate = formatDate(rawDate);
   const categories = (post.categories || []).filter(Boolean);
 
   return (
@@ -50,7 +51,11 @@ export function BlogPost({ post }) {
             : `Blog | ${siteConfig.name}`}
         </title>
         {post?.description && (
-          <meta name="description" content={post.description} />
+          <meta
+            name="description"
+            key="description"
+            content={post.description}
+          />
         )}
       </Head>
       <article className="w-full mx-4">
@@ -58,7 +63,9 @@ export function BlogPost({ post }) {
           <h1 className="text-5xl font-bold mb-4">{post.title}</h1>
           {(publishedDate || post.author?.name) && (
             <p className="text-sm font-fira text-primary_grey mb-4">
-              {publishedDate && <time>{publishedDate}</time>}
+              {publishedDate && (
+                <time dateTime={rawDate}>{publishedDate}</time>
+              )}
               {publishedDate && post.author?.name && " · "}
               {post.author?.name && <span>By {post.author.name}</span>}
             </p>

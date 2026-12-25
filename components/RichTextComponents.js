@@ -63,21 +63,34 @@ export const RichTextComponents = {
         return <span>{children}</span>;
       }
 
-      const target = href.startsWith("http") ? "_blank" : undefined;
-      const rel = target === "_blank" ? "noopener noreferrer" : undefined;
+      const isExternal = /^https?:\/\//i.test(href);
+      const isInternal = href.startsWith("/") || href.startsWith("#");
 
-      if (target === "_blank") {
+      if (isExternal) {
         return (
-          <a href={href} target={target} rel={rel} className="underline">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
             {children}
           </a>
         );
       }
 
+      if (isInternal) {
+        return (
+          <Link href={href} className="underline">
+            {children}
+          </Link>
+        );
+      }
+
       return (
-        <Link href={href} className="underline">
+        <a href={href} className="underline">
           {children}
-        </Link>
+        </a>
       );
     },
   },

@@ -1,10 +1,11 @@
 import Link from "next/link";
 
-function ArrowLink({ href, children, className = "" }) {
+function ArrowLink({ href, children, className = "", ...props }) {
   return (
     <Link
       href={href}
       className={`group inline-flex items-center font-fira text-lg mt-2 hover:text-primary_yellow transition-colors duration-300 ${className}`.trim()}
+      {...props}
     >
       <span className="pr-2 group-hover:pr-4 transition-all ease-in-out duration-300">
         {children}

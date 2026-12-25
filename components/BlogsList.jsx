@@ -10,9 +10,8 @@ function BlogsList({ posts }) {
       <div className="gap-10 pb-24 flex flex-col mx-6 xs:mx-14">
         {validPosts.map((post) => {
           const href = `/blogs/${post.slug.current}`;
-          const formattedDate = formatDate(
-            post.publishedAt || post._createdAt || post._updatedAt
-          );
+          const rawDate = post.publishedAt || post._createdAt;
+          const formattedDate = formatDate(rawDate);
           const categories = (post.categories || []).filter(Boolean);
 
           return (
@@ -23,7 +22,9 @@ function BlogsList({ posts }) {
                 </h2>
               </Link>
               {formattedDate && (
-                <time className="italic">{formattedDate}</time>
+                <time dateTime={rawDate} className="italic">
+                  {formattedDate}
+                </time>
               )}
 
               {post.description && (
@@ -43,7 +44,12 @@ function BlogsList({ posts }) {
                 </div>
               )}
 
-              <ArrowLink href={href}>Read post</ArrowLink>
+              <ArrowLink
+                href={href}
+                aria-label={post.title ? `Read ${post.title}` : "Read post"}
+              >
+                Read post
+              </ArrowLink>
             </article>
           );
         })}

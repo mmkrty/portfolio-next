@@ -14,7 +14,7 @@ function SocialLinks({ className = "flex gap-4" }) {
         >
           <Image
             src={item.icon}
-            alt={item.name}
+            alt=""
             className="filter-grey"
             width={32}
             height={32}
