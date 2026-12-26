@@ -10,7 +10,7 @@ Personal portfolio and blog built with [Next.js](https://nextjs.org/), [Tailwind
 
 ## Getting Started
 
-Requires Node.js `>=22.12.0` (`>=22.21.0` for `studio/`).
+Requires Node.js `22.x` (`>=22.21.0` for `studio/`).
 
 ### 1. Install dependencies
 
