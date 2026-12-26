@@ -21,7 +21,7 @@ function Navbar() {
     <header>
       <nav
         aria-label="Primary"
-        className="w-full bg-primary_black/90 backdrop-blur-sm shadow font-fira fixed top-0 z-10"
+        className="w-full bg-primary_black/90 backdrop-blur-xs shadow-sm font-fira fixed top-0 z-10"
       >
         <div className="justify-between py-2 px-4 mx-auto lg:max-w-7xl md:items-center md:flex md:px-8">
           <div className="flex items-center justify-between md:block">
@@ -41,7 +41,7 @@ function Navbar() {
                 }
                 aria-expanded={navbar}
                 aria-controls="primary-navigation"
-                className="p-2 text-white rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary_yellow"
+                className="p-2 text-white rounded-md cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary_yellow"
                 onClick={() => setNavbar(!navbar)}
               >
                 {navbar ? (

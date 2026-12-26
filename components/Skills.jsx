@@ -1,16 +1,16 @@
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { fadeInBottomVariant, scrollRevealProps } from "../lib/motion";
+import { useReveal } from "../lib/useReveal";
 import { siteConfig } from "../config/site";
 import SectionHeading from "./SectionHeading";
 
 function Skills() {
+  const revealRef = useReveal();
+
   return (
-    <motion.section
-      variants={fadeInBottomVariant}
-      {...scrollRevealProps}
+    <section
+      ref={revealRef}
       id="skills"
-      className="max-w-5xl mx-auto flex justify-center items-center mb-24 md:min-h-screen"
+      className="reveal reveal-up max-w-5xl mx-auto flex justify-center items-center mb-24 md:min-h-screen"
     >
       <div className="flex flex-col justify-center mx-6 xs:mx-14 w-full">
         <SectionHeading title="Skills" />
@@ -19,7 +19,7 @@ function Skills() {
           {siteConfig.skillGroups.map((group) => (
             <div
               key={group.title}
-              className="bg-primary_black_light py-3 px-4 rounded-sm"
+              className="bg-primary_black_light py-3 px-4 rounded-xs"
             >
               <h3 className="text-xl font-semibold">{group.title}</h3>
               <ul className="flex justify-around items-end my-6 gap-2">
@@ -43,7 +43,7 @@ function Skills() {
           ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 

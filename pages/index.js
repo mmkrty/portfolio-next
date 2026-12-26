@@ -34,11 +34,7 @@ export default function Home({ projects, ownerInfo }) {
 
   return (
     <main>
-      <Hero
-        firstname={firstname}
-        lastname={lastname}
-        headerline={headerline}
-      />
+      <Hero firstname={firstname} lastname={lastname} headerline={headerline} />
       <About abouttext={abouttext} mainImage={mainImage} />
       <Skills />
       <Projects projects={projects} />

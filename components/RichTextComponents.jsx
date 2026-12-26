@@ -45,7 +45,7 @@ export const RichTextComponents = {
       <h4 className="text-2xl py-4 font-bold">{children}</h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-l-primary_yellow pl-5 py-5 my-5 break-words">
+      <blockquote className="border-l-4 border-l-primary_yellow pl-5 py-5 my-5 wrap-break-word">
         {children}
       </blockquote>
     ),
