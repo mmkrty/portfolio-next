@@ -9,10 +9,10 @@ function CategoryTags({ categories, className = "" }) {
     <div className={`flex flex-wrap gap-2 ${className}`.trim()}>
       {validCategories.map((category) => (
         <span
-          key={category._id || category.title}
+          key={category}
           className="bg-primary_blue text-white px-2 py-1 rounded-md text-sm"
         >
-          {category.title}
+          {category}
         </span>
       ))}
     </div>

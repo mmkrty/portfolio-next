@@ -1,0 +1,38 @@
+[
+  {
+    "name": "My Stoury",
+    "description": "My Stoury is a traveling companion useful for planning a journey, documenting it, and posting its highlights. I built this app with my team as the final project of Le Wagon Berlin. This is a **Ruby on Rails 7** application using **PostgreSQL** as the database. We implemented **Mapbox API** to build the live map of each trip plan and utilized **Stimulus JS** to manipulate page behaviors like interactive maps and chatrooms.",
+    "link": "http://www.my-stoury.me/",
+    "github": "https://github.com/mmkrty/my-stoury",
+    "image": "/images/projects/my-stoury.webp",
+    "technologies": ["Rails", "Bootstrap", "PostgreSQL", "Heroku"],
+    "featured": true
+  },
+  {
+    "name": "Instant Skills",
+    "description": "Instant Skills is an online marketplace similar to Airbnb, developed using **Ruby on Rails 7**. Instead of apartments or houses, it allows users to offer and rent skills. **PostgreSQL** is used as the database for the application, while **Bootstrap** and custom CSS (**SCSS**) have been used for front-end styling.",
+    "link": "https://instantskills.herokuapp.com/",
+    "github": "https://github.com/LauraLoe/InstantSkills",
+    "image": "/images/projects/instant-skills.webp",
+    "technologies": ["Rails", "Bootstrap", "PostgreSQL"],
+    "featured": true
+  },
+  {
+    "name": "Crown Clothing",
+    "description": "Crown Clothing is a made-up online marketplace for clothing. It was built with **React** on the frontend and **Redux** for state management. The project also integrates **Material UI** to combine CSS with JSX components, giving it a cohesive and visually appealing design. The backend is powered by **Firebase**, providing a reliable and secure platform for data management. Additionally, I implemented **Stripe** for payment processing.",
+    "link": "https://ztm-crown-clothing-haochen.netlify.app/",
+    "github": "https://github.com/mmkrty/ZTM-react-clothing-shop",
+    "image": "/images/projects/crown-clothing.webp",
+    "technologies": ["React", "Redux", "Firebase", "Stripe"],
+    "featured": true
+  },
+  {
+    "name": "My Portfolio",
+    "description": "\"THIS\" is it! Welcome to my personal website! This site, which includes my portfolio and personal blog, is built using **React** and **NextJS**, which allows for a smooth and interactive user experience. I've also used **Tailwind CSS** to style the site, giving it a modern and clean look. Content is managed directly in the repository as **Markdown** and **JSON**. Thank you for visiting, and I hope you enjoy your stay!",
+    "link": "https://www.haochendev.com/",
+    "github": "https://github.com/mmkrty/portfolio-next",
+    "image": "/images/projects/my-portfolio.webp",
+    "technologies": ["React", "NextJS", "Tailwind", "Markdown"],
+    "featured": true
+  }
+]

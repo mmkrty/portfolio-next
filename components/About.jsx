@@ -1,18 +1,12 @@
 import Image from "next/image";
 import { useReveal } from "../lib/useReveal";
 import { siteConfig } from "../config/site";
-import { urlFor } from "../lib/sanity";
 import SectionHeading from "./SectionHeading";
 import ArrowLink from "./ArrowLink";
 
 function About({ abouttext, mainImage }) {
   const revealRef = useReveal();
-  const sanityImageUrl = urlFor(mainImage)
-    ?.width(900)
-    .height(1200)
-    .fit("crop")
-    .auto("format")
-    .url();
+  const hasCustomImage = Boolean(mainImage);
 
   return (
     <section
@@ -25,12 +19,12 @@ function About({ abouttext, mainImage }) {
       >
         <div className="reveal reveal-right relative w-60 h-60 shrink-0 rounded-full overflow-hidden border-4 border-primary_yellow md:w-72 md:h-96 md:rounded-md">
           <Image
-            src={sanityImageUrl || "/thumb.png"}
+            src={mainImage || "/thumb.png"}
             alt={siteConfig.name}
             fill
             sizes="(max-width: 768px) 240px, 288px"
             className={
-              sanityImageUrl
+              hasCustomImage
                 ? "object-cover"
                 : "object-cover scale-150 origin-[10%_45%]"
             }

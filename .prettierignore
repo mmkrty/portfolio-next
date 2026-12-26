@@ -3,6 +3,3 @@ out
 build
 node_modules
 package-lock.json
-studio/dist
-studio/.sanity
-studio/package-lock.json

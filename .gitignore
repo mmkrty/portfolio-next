@@ -12,10 +12,6 @@ node_modules/
 /.next/
 /out/
 
-# sanity studio
-/studio/dist/
-/studio/.sanity/
-
 # production
 /build
 
@@ -31,9 +27,6 @@ yarn-error.log*
 
 # local env files
 .env*.local
-/studio/.env
-/studio/.env.development
-/studio/.env.production
 
 # vercel
 .vercel
