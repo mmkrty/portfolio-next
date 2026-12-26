@@ -28,11 +28,11 @@
   },
   {
     "name": "My Portfolio",
-    "description": "\"THIS\" is it! Welcome to my personal website! This site, which includes my portfolio and personal blog, is built using **React** and **NextJS**, which allows for a smooth and interactive user experience. I've also used **Tailwind CSS** to style the site, giving it a modern and clean look. In addition, I've used **Sanity.io** as a headless CMS for my blog, allowing me to easily manage and update my content. Thank you for visiting, and I hope you enjoy your stay!",
+    "description": "\"THIS\" is it! Welcome to my personal website! This site, which includes my portfolio and personal blog, is built using **React** and **NextJS**, which allows for a smooth and interactive user experience. I've also used **Tailwind CSS** to style the site, giving it a modern and clean look. Content is managed directly in the repository as **Markdown** and **JSON**. Thank you for visiting, and I hope you enjoy your stay!",
     "link": "https://www.haochendev.com/",
     "github": "https://github.com/mmkrty/portfolio-next",
     "image": "/images/projects/my-portfolio.webp",
-    "technologies": ["React", "NextJS", "Tailwind", "Sanity.io"],
+    "technologies": ["React", "NextJS", "Tailwind", "Markdown"],
     "featured": true
   }
 ]

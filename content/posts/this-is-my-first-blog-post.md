@@ -1,10 +1,10 @@
 ---
 title: "Something about myself"
-description: "Let me inroduce myself briefly. Where do I come from? Taiwan, of course! But that's not what I want to talk about here. I received both my BA and MA in history, so it's safe to say that I come from a humanities background. Through my academic training as a historian, I've developed research and content-writing skills..."
+description: "Let me introduce myself briefly. Where do I come from? Taiwan, of course! But that's not what I want to talk about here. I received both my BA and MA in history, so it's safe to say that I come from a humanities background. Through my academic training as a historian, I've developed research and content-writing skills..."
 date: "2022-12-22T14:26:02.000Z"
 author: "Hao Chen"
 categories:
-  - "Web Develpoment"
+  - "Web Development"
   - "Bio"
 draft: false
 ---
