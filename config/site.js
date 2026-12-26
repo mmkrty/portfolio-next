@@ -1,10 +1,12 @@
+const GITHUB_URL = "https://github.com/mmkrty";
+
 export const siteConfig = {
   name: "Hao Chen",
   author: "Hao Chen Liu",
   description: "Hao Chen's Portfolio",
   cvUrl:
     "https://drive.google.com/file/d/1iMJzZM6w9iVe0ukuEdX4SGJB2upADkWm/view?usp=sharing",
-  githubUrl: "https://github.com/mmkrty",
+  githubUrl: GITHUB_URL,
   aboutPostHref: "/blogs/this-is-my-first-blog-post",
   navItems: [
     { label: "About", href: "/#about" },
@@ -16,7 +18,7 @@ export const siteConfig = {
   socialLinks: [
     {
       name: "GitHub",
-      href: "https://github.com/mmkrty",
+      href: GITHUB_URL,
       icon: "/icons/github_icon.svg",
     },
     {
@@ -47,73 +49,33 @@ export const siteConfig = {
     {
       title: "Frontend",
       skills: [
-        { name: "HTML5", icon: "/icons/html5_icon.svg", width: 48, height: 48 },
+        { name: "HTML5", icon: "/icons/html5_icon.svg" },
         { name: "CSS3", icon: "/icons/css3_icon.svg", width: 52, height: 52 },
-        {
-          name: "Javascript",
-          icon: "/icons/javascript_icon.svg",
-          width: 48,
-          height: 48,
-        },
+        { name: "Javascript", icon: "/icons/javascript_icon.svg" },
       ],
     },
     {
       title: "Frameworks/Libraries",
       skills: [
-        {
-          name: "React",
-          icon: "/icons/reactjs_icon.svg",
-          width: 48,
-          height: 48,
-        },
-        {
-          name: "NextJS",
-          icon: "/icons/nextjs_icon.svg",
-          width: 48,
-          height: 48,
-        },
-        {
-          name: "Tailwind",
-          icon: "/icons/tailwind_css_icon.svg",
-          width: 48,
-          height: 48,
-        },
+        { name: "React", icon: "/icons/reactjs_icon.svg" },
+        { name: "NextJS", icon: "/icons/nextjs_icon.svg" },
+        { name: "Tailwind", icon: "/icons/tailwind_css_icon.svg" },
       ],
     },
     {
       title: "Backend & Database",
       skills: [
-        {
-          name: "Rails",
-          icon: "/icons/on_ruby_rails_icon.svg",
-          width: 48,
-          height: 48,
-        },
-        {
-          name: "PostgreSQL",
-          icon: "/icons/postgresql_icon.svg",
-          width: 48,
-          height: 48,
-        },
-        {
-          name: "Firebase",
-          icon: "/icons/logo_firebase_icon.svg",
-          width: 48,
-          height: 48,
-        },
+        { name: "Rails", icon: "/icons/on_ruby_rails_icon.svg" },
+        { name: "PostgreSQL", icon: "/icons/postgresql_icon.svg" },
+        { name: "Firebase", icon: "/icons/logo_firebase_icon.svg" },
       ],
     },
     {
       title: "Other tools",
       skills: [
-        { name: "Git", icon: "/icons/git_icon.svg", width: 48, height: 48 },
-        {
-          name: "Github",
-          icon: "/icons/github_icon.svg",
-          width: 48,
-          height: 48,
-        },
-        { name: "Figma", icon: "/icons/figma_icon.svg", width: 48, height: 48 },
+        { name: "Git", icon: "/icons/git_icon.svg" },
+        { name: "Github", icon: "/icons/github_icon.svg" },
+        { name: "Figma", icon: "/icons/figma_icon.svg" },
       ],
     },
   ],

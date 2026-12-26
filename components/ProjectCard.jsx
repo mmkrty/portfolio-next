@@ -1,21 +1,19 @@
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import { motion } from "framer-motion";
-import { fadeInBottomVariant } from "../framer_variants/variants";
+import { fadeInBottomVariant, scrollRevealProps } from "../lib/motion";
+import { urlFor } from "../lib/sanity";
 import { RichTextComponents } from "./RichTextComponents";
-import urlFor from "../lib/urlFor";
 
 function ProjectCard({ project, index }) {
-  const imageUrl = urlFor(project?.image)?.width(900).auto("format").url();
-  const technologies = (project?.technologies || []).filter(Boolean);
-  const projectName = project?.name || "project";
+  const imageUrl = urlFor(project.image)?.width(900).auto("format").url();
+  const technologies = (project.technologies || []).filter(Boolean);
+  const projectName = project.name || "project";
 
   return (
     <motion.article
       variants={fadeInBottomVariant}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      {...scrollRevealProps}
       className={`gap-4 grid grid-cols-1 ${imageUrl ? "md:grid-cols-2" : ""}`.trim()}
     >
       {imageUrl && (
@@ -23,7 +21,7 @@ function ProjectCard({ project, index }) {
           <Image
             className="object-cover"
             src={imageUrl}
-            alt={project?.name || "Project preview"}
+            alt={project.name || "Project preview"}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
           />

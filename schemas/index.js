@@ -13,5 +13,5 @@ export const schemaTypes = [
   blockContent,
   technology,
   project,
-  ownerInfo
+  ownerInfo,
 ];

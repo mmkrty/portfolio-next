@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { fadeInBottomVariant } from "../framer_variants/variants";
+import { fadeInBottomVariant } from "../lib/motion";
 import { siteConfig } from "../config/site";
 import LinkButton from "./LinkButton";
 
@@ -10,10 +10,9 @@ function Hero({ firstname, lastname, headerline }) {
     <motion.section
       variants={fadeInBottomVariant}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      animate="visible"
       id="top"
-      className="min-h-screen max-w-5xl my-0 mx-auto flex justify-center items-center"
+      className="min-h-screen max-w-5xl mx-auto flex justify-center items-center"
     >
       <div className="mx-6 xs:mx-14">
         <p className="font-fira mb-5">Hi, this is</p>
@@ -23,9 +22,7 @@ function Hero({ firstname, lastname, headerline }) {
         {headerline && (
           <h2 className="text-5xl font-medium mb-6">{headerline}</h2>
         )}
-        <div>
-          <LinkButton href={siteConfig.cvUrl} content="Download My CV" />
-        </div>
+        <LinkButton href={siteConfig.cvUrl}>Download My CV</LinkButton>
       </div>
     </motion.section>
   );

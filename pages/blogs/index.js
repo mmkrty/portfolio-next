@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { client } from "../../lib/sanity.client";
+import { client } from "../../lib/sanity";
 import { postsListQuery } from "../../lib/queries";
 import { siteConfig } from "../../config/site";
 import BlogsList from "../../components/BlogsList";
@@ -16,7 +16,7 @@ export const getStaticProps = async () => {
   };
 };
 
-function Blogs({ posts }) {
+export default function Blogs({ posts }) {
   return (
     <main className="min-h-screen">
       <Head>
@@ -27,5 +27,3 @@ function Blogs({ posts }) {
     </main>
   );
 }
-
-export default Blogs;
