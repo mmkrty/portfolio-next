@@ -1,23 +1,22 @@
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
-import { motion } from "framer-motion";
-import { fadeInBottomVariant, scrollRevealProps } from "../lib/motion";
+import { useReveal } from "../lib/useReveal";
 import { urlFor } from "../lib/sanity";
 import { RichTextComponents } from "./RichTextComponents";
 
 function ProjectCard({ project, index }) {
+  const revealRef = useReveal();
   const imageUrl = urlFor(project.image)?.width(900).auto("format").url();
   const technologies = (project.technologies || []).filter(Boolean);
   const projectName = project.name || "project";
 
   return (
-    <motion.article
-      variants={fadeInBottomVariant}
-      {...scrollRevealProps}
-      className={`gap-4 grid grid-cols-1 ${imageUrl ? "md:grid-cols-2" : ""}`.trim()}
+    <article
+      ref={revealRef}
+      className={`reveal reveal-up gap-4 grid grid-cols-1 ${imageUrl ? "md:grid-cols-2" : ""}`.trim()}
     >
       {imageUrl && (
-        <div className="relative aspect-video md:aspect-auto md:min-h-[14rem] rounded-sm overflow-hidden md:self-stretch border-2 border-primary_yellow">
+        <div className="relative aspect-video md:aspect-auto md:min-h-[14rem] rounded-xs overflow-hidden md:self-stretch border-2 border-primary_yellow">
           <Image
             className="object-cover"
             src={imageUrl}
@@ -82,7 +81,7 @@ function ProjectCard({ project, index }) {
           ))}
         </ul>
       </div>
-    </motion.article>
+    </article>
   );
 }
 

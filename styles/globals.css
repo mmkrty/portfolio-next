@@ -1,6 +1,22 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --color-primary_yellow: #f4ab3b;
+  --color-primary_black: #000000;
+  --color-primary_black_light: #1f272e;
+  --color-primary_blue: #5c7196;
+  --color-primary_grey: #acb7c0;
+}
+
+@theme inline {
+  --font-fira:
+    var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heebo:
+    var(--font-heebo-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
 
 @layer utilities {
   .filter-grey {
@@ -11,5 +27,55 @@
   .filter-grey:hover {
     filter: invert(89%) sepia(19%) saturate(5305%) hue-rotate(331deg)
       brightness(101%) contrast(91%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .reveal-up {
+    transform: translateY(48px);
+  }
+
+  .reveal-left {
+    transform: translateX(-48px);
+  }
+
+  .reveal-right {
+    transform: translateX(48px);
+  }
+
+  .reveal[data-visible="true"],
+  [data-visible="true"] .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 500ms ease-out both;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .animate-fade-in-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
   }
 }

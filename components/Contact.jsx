@@ -13,7 +13,9 @@ function Contact({ contacttext, email }) {
         {contacttext && (
           <p className="max-w-xl text-justify mb-10">{contacttext}</p>
         )}
-        {email && <LinkButton href={`mailto:${email}`}>Let&apos;s Chat</LinkButton>}
+        {email && (
+          <LinkButton href={`mailto:${email}`}>Let&apos;s Chat</LinkButton>
+        )}
       </div>
     </section>
   );

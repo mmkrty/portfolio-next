@@ -1,14 +1,16 @@
 # Portfolio Next
 
-Personal portfolio and blog built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/), and [Sanity Studio](https://www.sanity.io/).
+Personal portfolio and blog built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), and [Sanity CMS](https://www.sanity.io/).
 
 ## Features
 
-- **Home (`/`)**: Hero, About, Skills, Featured Projects, and Contact sections backed by Sanity CMS (`ownerInfo` and `project` schemas) with ISR (`revalidate: 60`).
+- **Home (`/`)**: Hero, About, Skills, Featured Projects, and Contact sections backed by Sanity CMS (`ownerInfo` and `project` schemas) with ISR (`revalidate: 60`) and plain CSS scroll-reveal animations.
 - **Blog (`/blogs` and `/blogs/[slug]`)**: PortableText blog posts with author, publish date, and category metadata.
-- **Embedded Studio (`/studio`)**: Sanity Studio v3 mounted directly inside Next.js.
+- **Decoupled Sanity Studio (`studio/`)**: Standalone Sanity Studio v7 workspace in `studio/`, keeping CMS dependencies out of the Next.js portfolio bundle.
 
 ## Getting Started
+
+Requires Node.js `>=22.12.0` (`>=22.21.0` for `studio/`).
 
 ### 1. Install dependencies
 
@@ -36,19 +38,31 @@ Required variables:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. Sanity Studio is available at `/studio`.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 4. Sanity Studio (standalone)
+
+```bash
+cd studio
+npm install
+cp .env.example .env.local
+npm run dev      # Local Studio
+npm run deploy   # Deploy to Sanity's free hosted *.sanity.studio URL
+```
 
 ## Scripts
 
 - `npm run dev` — Start the Next.js development server
 - `npm run build` — Build the production bundle
 - `npm run start` — Start the production server
-- `npm run lint` — Run ESLint (`next lint`)
+- `npm run lint` — Run ESLint (`eslint .`)
+- `npm run format` — Format files with Prettier
+- `npm run format:check` — Verify formatting with Prettier
 
 ## Project Structure
 
 - `config/site.js` — Centralized site metadata, navigation links, social links, blog intro, and skills
 - `components/` — Reusable React UI components
-- `lib/` — Sanity client & image builder (`sanity.js`), GROQ queries (`queries.js`), Framer Motion variants (`motion.js`), and date formatting (`formatDate.js`)
-- `pages/` — Next.js routes (`/`, `/blogs`, `/blogs/[slug]`, `/studio`)
-- `schemas/` — Sanity CMS document schemas
+- `lib/` — Sanity client & image builder (`sanity.js`), GROQ queries (`queries.js`), scroll-reveal hook (`useReveal.js`), and date formatting (`formatDate.js`)
+- `pages/` — Next.js routes (`/`, `/blogs`, `/blogs/[slug]`)
+- `studio/` — Standalone Sanity Studio v7 config and schemas (`studio/schemas/`)

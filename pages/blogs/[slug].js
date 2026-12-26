@@ -63,9 +63,7 @@ export default function BlogPost({ post }) {
           <h1 className="text-5xl font-bold mb-4">{post.title}</h1>
           {(publishedDate || post.author?.name) && (
             <p className="text-sm font-fira text-primary_grey mb-4">
-              {publishedDate && (
-                <time dateTime={rawDate}>{publishedDate}</time>
-              )}
+              {publishedDate && <time dateTime={rawDate}>{publishedDate}</time>}
               {publishedDate && post.author?.name && " · "}
               {post.author?.name && <span>By {post.author.name}</span>}
             </p>
