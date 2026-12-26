@@ -1,54 +1,43 @@
 # Portfolio Next
 
-Personal portfolio and blog built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), and [Sanity CMS](https://www.sanity.io/).
+Personal portfolio and blog built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). All content lives directly in this repository as JSON and Markdown — no external CMS or environment variables required.
 
 ## Features
 
-- **Home (`/`)**: Hero, About, Skills, Featured Projects, and Contact sections backed by Sanity CMS (`ownerInfo` and `project` schemas) with ISR (`revalidate: 60`) and plain CSS scroll-reveal animations.
-- **Blog (`/blogs` and `/blogs/[slug]`)**: PortableText blog posts with author, publish date, and category metadata.
-- **Decoupled Sanity Studio (`studio/`)**: Standalone Sanity Studio v7 workspace in `studio/`, keeping CMS dependencies out of the Next.js portfolio bundle.
+- **Home (`/`)**: Hero, About, Skills, Featured Projects, and Contact sections backed by `content/site.json` and `content/projects.json` with plain CSS scroll-reveal animations.
+- **Blog (`/blogs` and `/blogs/[slug]`)**: Static Markdown posts in `content/posts/` parsed with `gray-matter` and rendered via `react-markdown`.
 
 ## Getting Started
 
-Requires Node.js `24.x` (`>=22.21.0` for `studio/`).
-
-### 1. Install dependencies
+Requires Node.js `24.x`.
 
 ```bash
 npm install
-```
-
-### 2. Configure environment variables
-
-Copy `.env.example` to `.env.local` and fill in your Sanity project values:
-
-```bash
-cp .env.example .env.local
-```
-
-Required variables:
-
-- `NEXT_PUBLIC_SANITY_PROJECT_ID` — Sanity project ID
-- `NEXT_PUBLIC_SANITY_DATASET` — Sanity dataset name (e.g., `production`)
-- `NEXT_PUBLIC_SANITY_API_VERSION` — Sanity API date version (defaults to `2023-01-01`)
-
-### 3. Run the development server
-
-```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Sanity Studio (standalone)
+## Editing Content
 
-```bash
-cd studio
-npm install
-cp .env.example .env.local
-npm run dev      # Local Studio
-npm run deploy   # Deploy to Sanity's free hosted *.sanity.studio URL
+- **Profile & copy**: `content/site.json` (`firstname`, `lastname`, `headerline`, `abouttext`, `contacttext`, `email`, optional `mainImage` path under `public/`).
+- **Projects**: `content/projects.json` (array order controls display order; set `"featured": false` to hide a project). Descriptions support Markdown. Images live in `public/images/projects/`.
+- **Blog posts**: add a `.md` file in `content/posts/<slug>.md` (the filename becomes the URL `/blogs/<slug>`):
+
+```yaml
+---
+title: "Post title"
+description: "Short summary (<= 160 chars)"
+date: "2026-01-15"
+author: "Hao Chen" # optional, defaults to siteConfig.author
+categories:
+  - "Web Development"
+draft: false # optional, set true to exclude from builds
+---
+Markdown body here.
 ```
+
+- **Site config**: `config/site.js` holds navigation links, social links, blog intro copy, and skills.
 
 ## Scripts
 
@@ -61,8 +50,9 @@ npm run deploy   # Deploy to Sanity's free hosted *.sanity.studio URL
 
 ## Project Structure
 
+- `content/` — Portfolio data (`site.json`, `projects.json`) and Markdown blog posts (`posts/*.md`)
+- `public/images/` — Local images for projects and blog posts
 - `config/site.js` — Centralized site metadata, navigation links, social links, blog intro, and skills
-- `components/` — Reusable React UI components
-- `lib/` — Sanity client & image builder (`sanity.js`), GROQ queries (`queries.js`), scroll-reveal hook (`useReveal.js`), and date formatting (`formatDate.js`)
+- `components/` — Reusable React UI components (`MarkdownComponents.jsx` styles rendered Markdown)
+- `lib/` — Content loader (`content.js`), scroll-reveal hook (`useReveal.js`), and date formatting (`formatDate.js`)
 - `pages/` — Next.js routes (`/`, `/blogs`, `/blogs/[slug]`)
-- `studio/` — Standalone Sanity Studio v7 config and schemas (`studio/schemas/`)

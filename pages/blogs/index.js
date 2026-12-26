@@ -1,18 +1,16 @@
 import Head from "next/head";
-import { client } from "../../lib/sanity";
-import { postsListQuery } from "../../lib/queries";
+import { getAllPosts } from "../../lib/content";
 import { siteConfig } from "../../config/site";
 import BlogsList from "../../components/BlogsList";
 import BlogHeader from "../../components/BlogHeader";
 
 export const getStaticProps = async () => {
-  const posts = await client.fetch(postsListQuery);
+  const posts = getAllPosts();
 
   return {
     props: {
-      posts: posts || [],
+      posts,
     },
-    revalidate: 60,
   };
 };
 

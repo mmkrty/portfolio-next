@@ -1,19 +1,18 @@
 import Head from "next/head";
-import { PortableText } from "@portabletext/react";
-import { client } from "../../lib/sanity";
-import { postSlugsQuery, postBySlugQuery } from "../../lib/queries";
+import ReactMarkdown from "react-markdown";
+import { getPostBySlug, getPostSlugs } from "../../lib/content";
 import { formatDate } from "../../lib/formatDate";
 import { siteConfig } from "../../config/site";
-import { RichTextComponents } from "../../components/RichTextComponents";
+import { MarkdownComponents } from "../../components/MarkdownComponents";
 import CategoryTags from "../../components/CategoryTags";
 import LinkButton from "../../components/LinkButton";
 
 export const getStaticPaths = async () => {
-  const slugs = await client.fetch(postSlugsQuery);
+  const slugs = getPostSlugs();
 
   return {
-    paths: (slugs || []).map((slug) => `/blogs/${slug}`),
-    fallback: "blocking",
+    paths: slugs.map((slug) => `/blogs/${slug}`),
+    fallback: false,
   };
 };
 
@@ -24,7 +23,7 @@ export const getStaticProps = async ({ params }) => {
     return { notFound: true };
   }
 
-  const post = await client.fetch(postBySlugQuery, { slug });
+  const post = getPostBySlug(slug);
 
   if (!post) {
     return { notFound: true };
@@ -34,13 +33,11 @@ export const getStaticProps = async ({ params }) => {
     props: {
       post,
     },
-    revalidate: 60,
   };
 };
 
 export default function BlogPost({ post }) {
-  const rawDate = post.publishedAt || post._createdAt;
-  const publishedDate = formatDate(rawDate);
+  const publishedDate = formatDate(post.date);
 
   return (
     <main className="min-h-screen max-w-3xl mt-36 mb-20 mx-auto flex justify-center items-start">
@@ -61,17 +58,21 @@ export default function BlogPost({ post }) {
       <article className="w-full mx-4">
         <header className="mb-8">
           <h1 className="text-5xl font-bold mb-4">{post.title}</h1>
-          {(publishedDate || post.author?.name) && (
+          {(publishedDate || post.author) && (
             <p className="text-sm font-fira text-primary_grey mb-4">
-              {publishedDate && <time dateTime={rawDate}>{publishedDate}</time>}
-              {publishedDate && post.author?.name && " · "}
-              {post.author?.name && <span>By {post.author.name}</span>}
+              {publishedDate && (
+                <time dateTime={post.date}>{publishedDate}</time>
+              )}
+              {publishedDate && post.author && " · "}
+              {post.author && <span>By {post.author}</span>}
             </p>
           )}
           <CategoryTags categories={post.categories} />
         </header>
         {post.body && (
-          <PortableText value={post.body} components={RichTextComponents} />
+          <ReactMarkdown components={MarkdownComponents}>
+            {post.body}
+          </ReactMarkdown>
         )}
         <LinkButton href="/blogs" className="mt-10">
           Back to Blog

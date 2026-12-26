@@ -3,21 +3,17 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import Contact from "../components/Contact";
-import { client } from "../lib/sanity";
-import { featuredProjectsQuery, ownerInfoQuery } from "../lib/queries";
+import { getFeaturedProjects, getSiteInfo } from "../lib/content";
 
 export const getStaticProps = async () => {
-  const [projects, ownerInfo] = await Promise.all([
-    client.fetch(featuredProjectsQuery),
-    client.fetch(ownerInfoQuery),
-  ]);
+  const projects = getFeaturedProjects();
+  const ownerInfo = getSiteInfo();
 
   return {
     props: {
-      projects: projects || [],
-      ownerInfo: ownerInfo || null,
+      projects,
+      ownerInfo,
     },
-    revalidate: 60,
   };
 };
 

@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { PortableText } from "@portabletext/react";
+import ReactMarkdown from "react-markdown";
 import { useReveal } from "../lib/useReveal";
-import { urlFor } from "../lib/sanity";
-import { RichTextComponents } from "./RichTextComponents";
+import { MarkdownComponents } from "./MarkdownComponents";
 
 function ProjectCard({ project, index }) {
   const revealRef = useReveal();
-  const imageUrl = urlFor(project.image)?.width(900).auto("format").url();
+  const imageUrl = project.image || null;
   const technologies = (project.technologies || []).filter(Boolean);
   const projectName = project.name || "project";
 
@@ -69,15 +68,14 @@ function ProjectCard({ project, index }) {
         </div>
 
         {project.description && (
-          <PortableText
-            value={project.description}
-            components={RichTextComponents}
-          />
+          <ReactMarkdown components={MarkdownComponents}>
+            {project.description}
+          </ReactMarkdown>
         )}
         <hr className="h-px border-0 mt-3 bg-gray-400" />
         <ul className="font-fira flex gap-2 mt-3 flex-wrap">
           {technologies.map((tech) => (
-            <li key={tech._id || tech.title}>{tech.title}</li>
+            <li key={tech}>{tech}</li>
           ))}
         </ul>
       </div>
