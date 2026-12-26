@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { fadeInBottomVariant } from "../framer_variants/variants";
+import { fadeInBottomVariant, scrollRevealProps } from "../lib/motion";
 import { siteConfig } from "../config/site";
 import SectionHeading from "./SectionHeading";
 
@@ -8,11 +8,9 @@ function Skills() {
   return (
     <motion.section
       variants={fadeInBottomVariant}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      {...scrollRevealProps}
       id="skills"
-      className="max-w-5xl my-0 mx-auto flex justify-center items-center mb-24 md:min-h-screen"
+      className="max-w-5xl mx-auto flex justify-center items-center mb-24 md:min-h-screen"
     >
       <div className="flex flex-col justify-center mx-6 xs:mx-14 w-full">
         <SectionHeading title="Skills" />
@@ -34,8 +32,8 @@ function Skills() {
                       src={skill.icon}
                       alt=""
                       className="filter-grey"
-                      width={skill.width}
-                      height={skill.height}
+                      width={skill.width ?? 48}
+                      height={skill.height ?? 48}
                     />
                     <span className="mt-1">{skill.name}</span>
                   </li>

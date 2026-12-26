@@ -3,7 +3,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import Contact from "../components/Contact";
-import { client } from "../lib/sanity.client";
+import { client } from "../lib/sanity";
 import { featuredProjectsQuery, ownerInfoQuery } from "../lib/queries";
 
 export const getStaticProps = async () => {

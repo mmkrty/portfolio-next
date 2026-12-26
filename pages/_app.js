@@ -6,7 +6,7 @@ import "../styles/globals.css";
 import { siteConfig } from "../config/site";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import SocialMediaLinks from "../components/SocialMediaLinks";
+import SocialLinks from "../components/SocialLinks";
 
 const firaCode = Fira_Code({
   subsets: ["latin"],
@@ -36,7 +36,11 @@ export default function App({ Component, pageProps }) {
         </Head>
         {!isStudio && <Navbar />}
         <Component {...pageProps} />
-        {!isStudio && <SocialMediaLinks />}
+        {!isStudio && (
+          <aside aria-label="Social links">
+            <SocialLinks className="gap-4 fixed left-0 bottom-32 mt-6 flex-col hidden lg:ml-6 lg:flex" />
+          </aside>
+        )}
         {!isStudio && <Footer />}
       </div>
     </MotionConfig>

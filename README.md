@@ -49,6 +49,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. Sanity Stud
 
 - `config/site.js` — Centralized site metadata, navigation links, social links, blog intro, and skills
 - `components/` — Reusable React UI components
-- `lib/` — Sanity client, GROQ queries (`queries.js`), image URL builder (`urlFor.js`), and date formatting (`formatDate.js`)
+- `lib/` — Sanity client & image builder (`sanity.js`), GROQ queries (`queries.js`), Framer Motion variants (`motion.js`), and date formatting (`formatDate.js`)
 - `pages/` — Next.js routes (`/`, `/blogs`, `/blogs/[slug]`, `/studio`)
 - `schemas/` — Sanity CMS document schemas

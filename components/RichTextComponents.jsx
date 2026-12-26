@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import urlFor from "../lib/urlFor";
+import { urlFor } from "../lib/sanity";
+import SmartLink from "./SmartLink";
 
 export const RichTextComponents = {
   types: {
@@ -11,7 +11,7 @@ export const RichTextComponents = {
       }
 
       return (
-        <div className="relative w-full h-96 m-10 mx-auto">
+        <div className="relative w-full h-96 my-10 mx-auto">
           <Image
             className="object-contain"
             src={imageUrl}
@@ -45,52 +45,25 @@ export const RichTextComponents = {
       <h4 className="text-2xl py-4 font-bold">{children}</h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-l-purple-500 pl-5 py-5 my-5 break-words">
+      <blockquote className="border-l-4 border-l-primary_yellow pl-5 py-5 my-5 break-words">
         {children}
       </blockquote>
     ),
   },
   marks: {
-    // Ex. 1: custom renderer for the em / italics decorator
     em: ({ children }) => (
-      <em className="text-gray-600 font-semibold">{children}</em>
+      <em className="text-white font-semibold">{children}</em>
     ),
-
-    // Ex. 2: rendering a custom `link` annotation
     link: ({ value, children }) => {
       const href = value?.href;
       if (!href) {
         return <span>{children}</span>;
       }
 
-      const isExternal = /^https?:\/\//i.test(href);
-      const isInternal = href.startsWith("/") || href.startsWith("#");
-
-      if (isExternal) {
-        return (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline"
-          >
-            {children}
-          </a>
-        );
-      }
-
-      if (isInternal) {
-        return (
-          <Link href={href} className="underline">
-            {children}
-          </Link>
-        );
-      }
-
       return (
-        <a href={href} className="underline">
+        <SmartLink href={href} className="underline">
           {children}
-        </a>
+        </SmartLink>
       );
     },
   },

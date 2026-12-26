@@ -1,20 +1,21 @@
 import Head from "next/head";
 import { PortableText } from "@portabletext/react";
-import { client } from "../../lib/sanity.client";
+import { client } from "../../lib/sanity";
 import { postSlugsQuery, postBySlugQuery } from "../../lib/queries";
 import { formatDate } from "../../lib/formatDate";
 import { siteConfig } from "../../config/site";
 import { RichTextComponents } from "../../components/RichTextComponents";
+import CategoryTags from "../../components/CategoryTags";
 import LinkButton from "../../components/LinkButton";
 
-export async function getStaticPaths() {
+export const getStaticPaths = async () => {
   const slugs = await client.fetch(postSlugsQuery);
 
   return {
-    paths: (slugs || []).filter(Boolean).map((slug) => `/blogs/${slug}`),
+    paths: (slugs || []).map((slug) => `/blogs/${slug}`),
     fallback: "blocking",
   };
-}
+};
 
 export const getStaticProps = async ({ params }) => {
   const slug = params?.slug;
@@ -37,20 +38,19 @@ export const getStaticProps = async ({ params }) => {
   };
 };
 
-export function BlogPost({ post }) {
+export default function BlogPost({ post }) {
   const rawDate = post.publishedAt || post._createdAt;
   const publishedDate = formatDate(rawDate);
-  const categories = (post.categories || []).filter(Boolean);
 
   return (
     <main className="min-h-screen max-w-3xl mt-36 mb-20 mx-auto flex justify-center items-start">
       <Head>
         <title>
-          {post?.title
+          {post.title
             ? `${post.title} | ${siteConfig.name}`
             : `Blog | ${siteConfig.name}`}
         </title>
-        {post?.description && (
+        {post.description && (
           <meta
             name="description"
             key="description"
@@ -70,26 +70,15 @@ export function BlogPost({ post }) {
               {post.author?.name && <span>By {post.author.name}</span>}
             </p>
           )}
-          {categories.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <span
-                  key={category._id || category.title}
-                  className="bg-primary_blue text-white px-2 py-1 rounded-md text-sm"
-                >
-                  {category.title}
-                </span>
-              ))}
-            </div>
-          )}
+          <CategoryTags categories={post.categories} />
         </header>
         {post.body && (
           <PortableText value={post.body} components={RichTextComponents} />
         )}
-        <LinkButton href="/blogs" content="Back to Blog" className="mt-10" />
+        <LinkButton href="/blogs" className="mt-10">
+          Back to Blog
+        </LinkButton>
       </article>
     </main>
   );
 }
-
-export default BlogPost;
