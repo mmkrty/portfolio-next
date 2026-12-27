@@ -1,9 +1,10 @@
 import Image from "next/image";
+import type { Components } from "react-markdown";
 import SmartLink from "./SmartLink";
 
-export const MarkdownComponents = {
+export const MarkdownComponents: Components = {
   img: ({ src, alt }) => {
-    if (!src) {
+    if (typeof src !== "string" || !src) {
       return null;
     }
 

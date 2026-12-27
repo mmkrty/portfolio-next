@@ -1,6 +1,8 @@
+import type { SiteConfig } from "../types";
+
 const GITHUB_URL = "https://github.com/mmkrty";
 
-export const siteConfig = {
+export const siteConfig: SiteConfig = {
   name: "Hao Chen",
   author: "Hao Chen Liu",
   description: "Hao Chen's Portfolio",

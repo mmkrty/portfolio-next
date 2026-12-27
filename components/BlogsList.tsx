@@ -2,8 +2,13 @@ import Link from "next/link";
 import { formatDate } from "../lib/formatDate";
 import ArrowLink from "./ArrowLink";
 import CategoryTags from "./CategoryTags";
+import type { PostMeta } from "../types";
 
-function BlogsList({ posts = [] }) {
+interface BlogsListProps {
+  posts?: PostMeta[];
+}
+
+function BlogsList({ posts = [] }: BlogsListProps) {
   return (
     <section className="max-w-5xl mx-auto">
       <div className="gap-10 pb-24 flex flex-col mx-6 xs:mx-14">

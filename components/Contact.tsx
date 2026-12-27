@@ -1,7 +1,10 @@
 import SectionHeading from "./SectionHeading";
 import LinkButton from "./LinkButton";
+import type { SiteInfo } from "../types";
 
-function Contact({ contacttext, email }) {
+type ContactProps = Pick<SiteInfo, "contacttext" | "email">;
+
+function Contact({ contacttext, email }: ContactProps) {
   return (
     <section
       id="contact"

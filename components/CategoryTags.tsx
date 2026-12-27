@@ -1,4 +1,9 @@
-function CategoryTags({ categories, className = "" }) {
+interface CategoryTagsProps {
+  categories?: string[];
+  className?: string;
+}
+
+function CategoryTags({ categories, className = "" }: CategoryTagsProps) {
   const validCategories = (categories || []).filter(Boolean);
 
   if (validCategories.length === 0) {

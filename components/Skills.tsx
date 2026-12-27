@@ -4,7 +4,7 @@ import { siteConfig } from "../config/site";
 import SectionHeading from "./SectionHeading";
 
 function Skills() {
-  const revealRef = useReveal();
+  const revealRef = useReveal<HTMLElement>();
 
   return (
     <section

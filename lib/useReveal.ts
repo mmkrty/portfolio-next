@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
-export function useReveal(threshold = 0.15) {
-  const ref = useRef(null);
+export function useReveal<T extends HTMLElement = HTMLDivElement>(
+  threshold = 0.15
+): RefObject<T | null> {
+  const ref = useRef<T | null>(null);
 
   useEffect(() => {
     const node = ref.current;

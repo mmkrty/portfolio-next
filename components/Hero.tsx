@@ -1,7 +1,12 @@
 import { siteConfig } from "../config/site";
 import LinkButton from "./LinkButton";
+import type { SiteInfo } from "../types";
 
-function Hero({ firstname, lastname, headerline }) {
+type HeroProps = Partial<
+  Pick<SiteInfo, "firstname" | "lastname" | "headerline">
+>;
+
+function Hero({ firstname, lastname, headerline }: HeroProps) {
   const fullName = [firstname, lastname].filter(Boolean).join(", ");
 
   return (

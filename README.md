@@ -37,13 +37,14 @@ draft: false # optional, set true to exclude from builds
 Markdown body here.
 ```
 
-- **Site config**: `config/site.js` holds navigation links, social links, blog intro copy, and skills.
+- **Site config**: `config/site.ts` holds navigation links, social links, blog intro copy, and skills.
 
 ## Scripts
 
 - `npm run dev` — Start the Next.js development server
 - `npm run build` — Build the production bundle
 - `npm run start` — Start the production server
+- `npm run typecheck` — Type-check with TypeScript (`tsc --noEmit`)
 - `npm run lint` — Run ESLint (`eslint .`)
 - `npm run format` — Format files with Prettier
 - `npm run format:check` — Verify formatting with Prettier
@@ -52,7 +53,8 @@ Markdown body here.
 
 - `content/` — Portfolio data (`site.json`, `projects.json`) and Markdown blog posts (`posts/*.md`)
 - `public/images/` — Local images for projects and blog posts
-- `config/site.js` — Centralized site metadata, navigation links, social links, blog intro, and skills
-- `components/` — Reusable React UI components (`MarkdownComponents.jsx` styles rendered Markdown)
-- `lib/` — Content loader (`content.js`), scroll-reveal hook (`useReveal.js`), and date formatting (`formatDate.js`)
+- `types/` — Shared TypeScript interfaces (`content.ts`, `site.ts`, `index.ts`)
+- `config/site.ts` — Centralized site metadata, navigation links, social links, blog intro, and skills
+- `components/` — Reusable React UI components (`MarkdownComponents.tsx` styles rendered Markdown)
+- `lib/` — Content loader (`content.ts`), scroll-reveal hook (`useReveal.ts`), and date formatting (`formatDate.ts`)
 - `pages/` — Next.js routes (`/`, `/blogs`, `/blogs/[slug]`)
