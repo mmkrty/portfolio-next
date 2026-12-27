@@ -13,10 +13,9 @@ import CategoryTags from "../../components/CategoryTags";
 import LinkButton from "../../components/LinkButton";
 import type { Post } from "../../types";
 
-interface BlogPostParams {
+type BlogPostParams = {
   slug: string;
-  [key: string]: string;
-}
+};
 
 interface BlogPostProps {
   post: Post;

@@ -36,7 +36,7 @@ export default function Home({
     contacttext,
     email,
     mainImage,
-  } = ownerInfo || {};
+  } = ownerInfo;
 
   return (
     <main>
