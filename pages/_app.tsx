@@ -1,3 +1,4 @@
+import type { AppProps } from "next/app";
 import Head from "next/head";
 import { Fira_Code, Heebo } from "next/font/google";
 import "../styles/globals.css";
@@ -16,7 +17,7 @@ const heebo = Heebo({
   variable: "--font-heebo-sans",
 });
 
-export default function App({ Component, pageProps }) {
+export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={`${firaCode.variable} ${heebo.variable} font-heebo`}>
       <Head>

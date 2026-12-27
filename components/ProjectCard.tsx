@@ -2,9 +2,15 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import { useReveal } from "../lib/useReveal";
 import { MarkdownComponents } from "./MarkdownComponents";
+import type { Project } from "../types";
 
-function ProjectCard({ project, index }) {
-  const revealRef = useReveal();
+interface ProjectCardProps {
+  project: Project;
+  index: number;
+}
+
+function ProjectCard({ project, index }: ProjectCardProps) {
+  const revealRef = useReveal<HTMLElement>();
   const imageUrl = project.image || null;
   const technologies = (project.technologies || []).filter(Boolean);
   const projectName = project.name || "project";

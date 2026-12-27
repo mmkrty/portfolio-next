@@ -1,6 +1,16 @@
 import Link from "next/link";
+import type { ComponentPropsWithoutRef } from "react";
 
-function ArrowLink({ href, children, className = "", ...props }) {
+type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "href"> & {
+  href: string;
+};
+
+function ArrowLink({
+  href,
+  children,
+  className = "",
+  ...props
+}: ArrowLinkProps) {
   return (
     <Link
       href={href}

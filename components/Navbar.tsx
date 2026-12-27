@@ -8,7 +8,7 @@ function Navbar() {
 
   useEffect(() => {
     if (!navbar) return;
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setNavbar(false);
       }

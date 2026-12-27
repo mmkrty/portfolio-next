@@ -1,6 +1,11 @@
 import Link from "next/link";
+import type { ComponentPropsWithoutRef } from "react";
 
-function SmartLink({ href = "#", children, ...props }) {
+type SmartLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
+  href?: string;
+};
+
+function SmartLink({ href = "#", children, ...props }: SmartLinkProps) {
   const isInternal = href.startsWith("/") || href.startsWith("#");
   const isExternal = /^https?:\/\//i.test(href);
 

@@ -3,9 +3,12 @@ import { useReveal } from "../lib/useReveal";
 import { siteConfig } from "../config/site";
 import SectionHeading from "./SectionHeading";
 import ArrowLink from "./ArrowLink";
+import type { SiteInfo } from "../types";
 
-function About({ abouttext, mainImage }) {
-  const revealRef = useReveal();
+type AboutProps = Pick<SiteInfo, "abouttext" | "mainImage">;
+
+function About({ abouttext, mainImage }: AboutProps) {
+  const revealRef = useReveal<HTMLDivElement>();
   const hasCustomImage = Boolean(mainImage);
 
   return (

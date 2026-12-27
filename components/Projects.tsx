@@ -2,8 +2,13 @@ import { siteConfig } from "../config/site";
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
 import LinkButton from "./LinkButton";
+import type { Project } from "../types";
 
-function Projects({ projects }) {
+interface ProjectsProps {
+  projects?: Project[];
+}
+
+function Projects({ projects }: ProjectsProps) {
   return (
     <section
       id="projects"
@@ -14,7 +19,7 @@ function Projects({ projects }) {
 
         <div className="flex flex-col gap-12 my-12">
           {projects?.map((project, idx) => (
-            <ProjectCard key={project._id} project={project} index={idx} />
+            <ProjectCard key={project.name} project={project} index={idx} />
           ))}
         </div>
 

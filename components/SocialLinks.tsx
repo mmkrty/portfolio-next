@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { siteConfig } from "../config/site";
 
-function SocialLinks({ className = "flex gap-4" }) {
+interface SocialLinksProps {
+  className?: string;
+}
+
+function SocialLinks({ className = "flex gap-4" }: SocialLinksProps) {
   return (
     <div className={className}>
       {siteConfig.socialLinks.map((item) => (

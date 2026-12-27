@@ -1,3 +1,8 @@
+import type {
+  GetStaticPaths,
+  GetStaticProps,
+  InferGetStaticPropsType,
+} from "next";
 import Head from "next/head";
 import ReactMarkdown from "react-markdown";
 import { getPostBySlug, getPostSlugs } from "../../lib/content";
@@ -6,8 +11,17 @@ import { siteConfig } from "../../config/site";
 import { MarkdownComponents } from "../../components/MarkdownComponents";
 import CategoryTags from "../../components/CategoryTags";
 import LinkButton from "../../components/LinkButton";
+import type { Post } from "../../types";
 
-export const getStaticPaths = async () => {
+type BlogPostParams = {
+  slug: string;
+};
+
+interface BlogPostProps {
+  post: Post;
+}
+
+export const getStaticPaths: GetStaticPaths<BlogPostParams> = async () => {
   const slugs = getPostSlugs();
 
   return {
@@ -16,7 +30,10 @@ export const getStaticPaths = async () => {
   };
 };
 
-export const getStaticProps = async ({ params }) => {
+export const getStaticProps: GetStaticProps<
+  BlogPostProps,
+  BlogPostParams
+> = async ({ params }) => {
   const slug = params?.slug;
 
   if (!slug) {
@@ -36,7 +53,9 @@ export const getStaticProps = async ({ params }) => {
   };
 };
 
-export default function BlogPost({ post }) {
+export default function BlogPost({
+  post,
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   const publishedDate = formatDate(post.date);
 
   return (

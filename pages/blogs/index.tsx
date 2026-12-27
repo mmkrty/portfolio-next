@@ -1,10 +1,16 @@
+import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Head from "next/head";
 import { getAllPosts } from "../../lib/content";
 import { siteConfig } from "../../config/site";
 import BlogsList from "../../components/BlogsList";
 import BlogHeader from "../../components/BlogHeader";
+import type { PostMeta } from "../../types";
 
-export const getStaticProps = async () => {
+interface BlogsProps {
+  posts: PostMeta[];
+}
+
+export const getStaticProps: GetStaticProps<BlogsProps> = async () => {
   const posts = getAllPosts();
 
   return {
@@ -14,7 +20,9 @@ export const getStaticProps = async () => {
   };
 };
 
-export default function Blogs({ posts }) {
+export default function Blogs({
+  posts,
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <main className="min-h-screen">
       <Head>
