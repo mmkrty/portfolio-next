@@ -21,7 +21,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={`${firaCode.variable} ${heebo.variable} font-heebo`}>
       <Head>
-        <title>{siteConfig.name}</title>
+        <title>{siteConfig.title}</title>
         <meta
           name="description"
           key="description"

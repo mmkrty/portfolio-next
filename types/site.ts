@@ -28,6 +28,7 @@ export interface BlogIntroConfig {
 
 export interface SiteConfig {
   name: string;
+  title: string;
   author: string;
   description: string;
   cvUrl: string;

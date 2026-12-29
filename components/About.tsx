@@ -10,6 +10,12 @@ type AboutProps = Pick<SiteInfo, "abouttext" | "mainImage">;
 function About({ abouttext, mainImage }: AboutProps) {
   const revealRef = useReveal<HTMLDivElement>();
   const hasCustomImage = Boolean(mainImage);
+  const paragraphs = abouttext
+    ? abouttext
+        .split(/\r?\n\s*\r?\n/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean)
+    : [];
 
   return (
     <section
@@ -35,7 +41,15 @@ function About({ abouttext, mainImage }: AboutProps) {
         </div>
         <div className="reveal reveal-left">
           <SectionHeading title="About me" />
-          {abouttext && <p className="text-lg mb-2">{abouttext}</p>}
+          {paragraphs.length > 0 && (
+            <div className="space-y-4 mb-4">
+              {paragraphs.map((paragraph, index) => (
+                <p key={index} className="text-lg">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          )}
           <ArrowLink href={siteConfig.aboutPostHref}>
             Find out more about me
           </ArrowLink>

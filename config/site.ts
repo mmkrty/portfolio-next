@@ -4,8 +4,10 @@ const GITHUB_URL = "https://github.com/mmkrty";
 
 export const siteConfig: SiteConfig = {
   name: "Hao Chen",
+  title: "Hao Chen Liu | Software Developer (.NET, Angular & Kotlin)",
   author: "Hao Chen Liu",
-  description: "Hao Chen's Portfolio",
+  description:
+    "Hao Chen Liu — Software Developer in Berlin with nearly 4 years of commercial experience in .NET/C#, TypeScript/Angular, and Kotlin Android.",
   cvUrl:
     "https://drive.google.com/file/d/1iMJzZM6w9iVe0ukuEdX4SGJB2upADkWm/view?usp=sharing",
   githubUrl: GITHUB_URL,
